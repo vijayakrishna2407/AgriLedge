@@ -1021,4 +1021,8 @@ app.use((e, req, res, next) => {
 });
 
 const port = process.env.PORT || 5000;
-app.listen(port, () => console.log(`VK Agri Friend API running on http://localhost:${port}`));
+if (!process.env.VERCEL) {
+  app.listen(port, () => console.log(`VK Agri Friend API running on http://localhost:${port}`));
+}
+
+module.exports = app;

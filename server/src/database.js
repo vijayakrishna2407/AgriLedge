@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
 
-const dbDirectory = path.join(__dirname, '..', 'data');
+const dbDirectory = process.env.VERCEL ? '/tmp' : path.join(__dirname, '..', 'data');
 const dbPath = process.env.DB_PATH
   ? path.resolve(path.join(__dirname, '..'), process.env.DB_PATH)
   : path.join(dbDirectory, 'agriledger.sqlite');
